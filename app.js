@@ -1,5 +1,5 @@
-const $=s=>document.querySelector(s)
-let cats=[['电商详情与信息设计','E-COMMERCE','从首张主图到成分说明，沿着购买决策的顺序组织信息。',[2,12]],['品牌活动与场景视觉','CAMPAIGN','一张赛事主视觉，延伸出一整套倒计时海报与现场画面。',[4]],['美妆与商品传播','BEAUTY','用光泽、色温和质地，区分不同的护肤体验。',[6,7,13]],['包装与会务延展','PACKAGING','把屏幕里的品牌视觉，落到包装、印刷品和会场物料上。',[8]]]
+const $=s=>document.querySelector(s),img=n=>'<img src="../dingyi-portfolio/assets/'+n+'.jpg" alt="">'
+let cats=[['电商详情与信息设计','E-COMMERCE','按“看一眼—看懂—下单”的决策链重排信息：主图抓注意，卖点拆层级，成分与规格承接疑虑。让长页既能快速扫读，也能逐屏深读。',[2,12]],['品牌活动与场景视觉','CAMPAIGN','以一张主视觉定调整场活动，再延展到倒计时、观赛指南与现场装置。统一记忆点的同时，让每个触点都服务于到场的那一刻。',[4]],['美妆与商品传播','BEAUTY','用光泽、色温与质地特写建立第一印象，再以具象场景承接功效说明。让不同肤感与香型在同类货架上一眼可分。',[6,7,13]],['包装与会务延展','PACKAGING','把屏幕上的品牌视觉转译到盒型结构与印刷物料上，兼顾刀版、材质与工艺。让线上建立的认知，在手里和现场依然成立。',[8]]]
 let names=["颐莲 · 新春礼盒","渐变礼盒包装","颐莲 · 新春礼遇","淘菜菜 · 新年开市","春日活动装置","护肤系列长页","美式咖啡 · 产品海报","美式咖啡 · 滤杯设计","淘菜菜 · 66大促","淘菜菜 · 活动预热","沉香 · 产品视觉","生鲜 · 鲜活到家","世界杯 · 主场开团","运动大会 · ONE","产品详情 · 功能解析","活动邀请函","济南电竞运动会","福特纵横 · 运营方案","春节不打烊","世界杯 · 观赛指南","世界杯 · 氛围海报","俏小宠 · 猫粮主图","京东建材 · 超级品类日","京东 · 双十一","俏小宠 · 包装展开图 A","俏小宠 · 包装展开图 B","夏日信息流海报","电竞运动会 · 倒计时一天","电竞运动会 · 倒计时两天","全润胖丁 · 精华","双十一 · 护肤好物","古茗 · 动态海报","吃货节 · 系列海报","六月盛夏 · 一起去野","大雪 · 节气海报","夏日活动 · 短视频封面","瑷尔博士 · 摇醒精华","无畏 · 国风主视觉","夏日活动 · 水牌","淘菜菜 · 兔年插画","大众点评 · 商场头图","颐莲 · 安肌修护精华","瑷尔博士 · 玻色因面霜","城市防疫 · 信息设计","夏日福利 · 护肤组合","箭牌 · 家居海报","美团 × 麦当劳","肉铺 · 商品长页","芒果 · 水果海报","大融城 · 花车装置 A","大融城 · 花车装置 B","电商详情 · 01","电商详情 · 02","颐莲 · 分体面膜详情","电商详情 · 04","商品信息 · 对比图解","贝润 · 海魂香","春日活动 · 转角镜","零食 · 场景海报","颐莲 · 保湿系列","颐莲 · 分体面膜","颐莲 · 和你在一起","颐莲 · 喷雾","颐莲 · 嘭嘭霜","颐莲 · 小黑瓶"],photos=names.map((_,i)=>[i]),groups=[[21,51,23,52,45,53,46,54,48,55,58,47,11,14,43,22,5],[16,17,33,39,27,28,3,18,19,20,8,9,12,13,26,31,32,34,35,37,40],[63,2,41,42,6,7,36,44,59,60,61,62,64,56,29,30,10],[0,1,24,25,4,38,49,50,57,15]]
 $('#rows').innerHTML=cats.map(([name,en,p,ids],i)=>'<a class="entry" href="#c'+i+'"><span class="index">0'+(i+1)+'</span><div><small>'+en+'　/　02 件</small><h3>'+name+'</h3><p>'+p+'</p></div><div class="plates">'+''+'</div><span class="arrow">↗</span></a>').join('')
 $('.skills').innerHTML=['电商详情','品牌视觉','信息设计','活动主视觉','商品传播','包装与印刷'].map((n,i)=>'<div class="skill"><div class="between"><b>'+n+'</b><i>'+['▤','✳','◫','✧','◉','⬡'][i]+'</i></div><p>'+['安排长页节奏，让卖点逐一展开。','统一标识、字体和色彩的使用。','把参数、规格和对比关系讲清楚。','从主海报延伸到现场与社交媒体。','用场景与细节表现产品质感。','结合材料、结构与印刷工艺完成设计。'][i]+'</p></div>').join('')
@@ -23,13 +23,13 @@ let data={photos,names,extra:{},text:{},assets:{},wall:[16,41,33,42,17,0,39,21,1
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const current=()=>/^#(p[0-9]+|c[0-3])$/.test(location.hash)&&(!location.hash.startsWith('#p')||data.photos[+location.hash.slice(2)])?location.hash.slice(1):'home'
 const action=(cmd,label)=>'<button data-cmd="'+cmd+'">'+label+'</button>'
-const catalog=[{"w":6000,"h":4000,"url":"0.jpeg","preview":"0-web.webp","bytes":10561725},{"w":513,"h":431,"url":"1.jpeg","preview":"1.jpeg","bytes":10595},{"w":1200,"h":1600,"url":"2.png","preview":"2-web.webp","bytes":2125459},{"w":750,"h":1342,"url":"3.png","preview":"3-web.webp","bytes":1639823},{"w":6596,"h":7707,"url":"4.png","preview":"4-web.webp","bytes":13683049},{"w":1280,"h":2047,"url":"5.jpeg","preview":"5.jpeg","bytes":250437},{"w":1000,"h":1326,"url":"6.jpeg","preview":"6.jpeg","bytes":247292},{"w":1000,"h":1326,"url":"7.jpeg","preview":"7-web.webp","bytes":773822},{"w":750,"h":1668,"url":"8.jpeg","preview":"8-web.webp","bytes":832086},{"w":1200,"h":2320,"url":"9.jpeg","preview":"9-web.webp","bytes":2044552},{"w":1562,"h":1334,"url":"10.png","preview":"10-web.webp","bytes":3526658},{"w":1200,"h":1920,"url":"11.jpeg","preview":"11-web.webp","bytes":1623652},{"w":2737,"h":4096,"url":"12.jpeg","preview":"12-web.webp","bytes":11540353},{"w":8192,"h":3781,"url":"13.png","preview":"13-web.webp","bytes":18153227},{"w":1010,"h":16958,"url":"14.png","preview":"14-web.webp","bytes":15687644},{"w":720,"h":3368,"url":"15.png","preview":"15-web.webp","bytes":2705293},{"w":1920,"h":1195,"url":"16.png","preview":"16-web.webp","bytes":2898822},{"w":3556,"h":2000,"url":"17.png","preview":"17-web.webp","bytes":7669354},{"w":1200,"h":2000,"url":"18.png","preview":"18-web.webp","bytes":3077127},{"w":740,"h":1505,"url":"19.jpeg","preview":"19-web.webp","bytes":1101266},{"w":750,"h":1631,"url":"20.png","preview":"20-web.webp","bytes":1410125},{"w":1254,"h":1254,"url":"21.png","preview":"21-web.webp","bytes":1358717},{"w":1500,"h":14469,"url":"22.jpeg","preview":"22-web.webp","bytes":10079092},{"w":658,"h":1119,"url":"23.webp","preview":"23.webp","bytes":92114},{"w":7088,"h":4726,"url":"24.png","preview":"24-web.webp","bytes":1473680},{"w":7088,"h":4726,"url":"25.png","preview":"25-web.webp","bytes":1374790},{"w":370,"h":500,"url":"26.png","preview":"26.png","bytes":129320},{"w":1440,"h":2560,"url":"27.png","preview":"27-web.webp","bytes":4033156},{"w":1440,"h":2560,"url":"28.png","preview":"28-web.webp","bytes":4521623},{"w":1200,"h":1754,"url":"29.jpeg","preview":"29.jpeg","bytes":471389},{"w":744,"h":1000,"url":"30.png","preview":"30-web.webp","bytes":912648},{"w":1125,"h":2322,"url":"31.gif","preview":"31-web.webp","bytes":17109346},{"w":7640,"h":4456,"url":"32.jpeg","preview":"32-web.webp","bytes":26323779},{"w":5000,"h":2600,"url":"33.jpeg","preview":"33-web.webp","bytes":11771484},{"w":750,"h":1446,"url":"34.png","preview":"34-web.webp","bytes":1745992},{"w":1440,"h":2560,"url":"35.png","preview":"35-web.webp","bytes":1251767},{"w":800,"h":800,"url":"36.png","preview":"36-web.webp","bytes":606508},{"w":2000,"h":1125,"url":"37.png","preview":"37-web.webp","bytes":2350440},{"w":1417,"h":1984,"url":"38.png","preview":"38-web.webp","bytes":841057},{"w":1920,"h":1080,"url":"39.png","preview":"39-web.webp","bytes":4273480},{"w":1125,"h":633,"url":"40.png","preview":"40.png","bytes":325403},{"w":800,"h":800,"url":"41.png","preview":"41-web.webp","bytes":795644},{"w":800,"h":800,"url":"42.png","preview":"42-web.webp","bytes":652310},{"w":2237,"h":1334,"url":"43.png","preview":"43-web.webp","bytes":3232866},{"w":740,"h":987,"url":"44.png","preview":"44-web.webp","bytes":831774},{"w":1200,"h":1600,"url":"45.webp","preview":"45.webp","bytes":295338},{"w":658,"h":1170,"url":"46.webp","preview":"46.webp","bytes":196238},{"w":750,"h":3338,"url":"47.png","preview":"47-web.webp","bytes":2739522},{"w":750,"h":1430,"url":"48.png","preview":"48-web.webp","bytes":1368984},{"w":4252,"h":6236,"url":"49.png","preview":"49-web.webp","bytes":9596587},{"w":4252,"h":6236,"url":"50.png","preview":"50-web.webp","bytes":9596587},{"w":750,"h":6703,"url":"51.png","preview":"51-web.webp","bytes":4412989},{"w":1500,"h":21047,"url":"52.jpeg","preview":"52-web.webp","bytes":7894612},{"w":750,"h":29290,"url":"53.jpeg","preview":"53-web.webp","bytes":6484186},{"w":1007,"h":21090,"url":"54.png","preview":"54-web.webp","bytes":16658097},{"w":2528,"h":5946,"url":"55.jpeg","preview":"55-web.webp","bytes":1181797},{"w":1700,"h":2550,"url":"56.jpeg","preview":"56-web.webp","bytes":2316795},{"w":340,"h":638,"url":"57.png","preview":"57.png","bytes":77772},{"w":936,"h":1664,"url":"58.webp","preview":"58.webp","bytes":321242},{"w":1200,"h":2132,"url":"59.jpeg","preview":"59-web.webp","bytes":782073},{"w":658,"h":1169,"url":"60.webp","preview":"60.webp","bytes":86066},{"w":1280,"h":1890,"url":"61.jpeg","preview":"61.jpeg","bytes":450310},{"w":800,"h":800,"url":"62.jpeg","preview":"62.jpeg","bytes":496328},{"w":1200,"h":2132,"url":"63.jpeg","preview":"63-web.webp","bytes":987008},{"w":800,"h":800,"url":"64.jpeg","preview":"64.jpeg","bytes":280539}]
+const catalog=[{"w":6000,"h":4000,"url":"0.jpeg","preview":"0-web.webp"},{"w":513,"h":431,"url":"1.jpeg","preview":"1.jpeg"},{"w":1200,"h":1600,"url":"2.png","preview":"2-web.webp"},{"w":750,"h":1342,"url":"3.png","preview":"3-web.webp"},{"w":6596,"h":7707,"url":"4.png","preview":"4-web.webp"},{"w":1280,"h":2047,"url":"5.jpeg","preview":"5.jpeg"},{"w":1000,"h":1326,"url":"6.jpeg","preview":"6.jpeg"},{"w":1000,"h":1326,"url":"7.jpeg","preview":"7-web.webp"},{"w":750,"h":1668,"url":"8.jpeg","preview":"8-web.webp"},{"w":1200,"h":2320,"url":"9.jpeg","preview":"9-web.webp"},{"w":1562,"h":1334,"url":"10.png","preview":"10-web.webp"},{"w":1200,"h":1920,"url":"11.jpeg","preview":"11-web.webp"},{"w":2737,"h":4096,"url":"12.jpeg","preview":"12-web.webp"},{"w":8192,"h":3781,"url":"13.png","preview":"13-web.webp"},{"w":1010,"h":16958,"url":"14.png","preview":"14-web.webp"},{"w":720,"h":3368,"url":"15.png","preview":"15-web.webp"},{"w":1920,"h":1195,"url":"16.png","preview":"16-web.webp"},{"w":3556,"h":2000,"url":"17.png","preview":"17-web.webp"},{"w":1200,"h":2000,"url":"18.png","preview":"18-web.webp"},{"w":740,"h":1505,"url":"19.jpeg","preview":"19-web.webp"},{"w":750,"h":1631,"url":"20.png","preview":"20-web.webp"},{"w":1254,"h":1254,"url":"21.png","preview":"21-web.webp"},{"w":1500,"h":14469,"url":"22.jpeg","preview":"22-web.webp"},{"w":658,"h":1119,"url":"23.webp","preview":"23.webp"},{"w":7088,"h":4726,"url":"24.png","preview":"24-web.webp"},{"w":7088,"h":4726,"url":"25.png","preview":"25-web.webp"},{"w":370,"h":500,"url":"26.png","preview":"26.png"},{"w":1440,"h":2560,"url":"27.png","preview":"27-web.webp"},{"w":1440,"h":2560,"url":"28.png","preview":"28-web.webp"},{"w":1200,"h":1754,"url":"29.jpeg","preview":"29.jpeg"},{"w":744,"h":1000,"url":"30.png","preview":"30-web.webp"},{"w":1125,"h":2322,"url":"31.gif","preview":"31.gif"},{"w":7640,"h":4456,"url":"32.jpeg","preview":"32-web.webp"},{"w":5000,"h":2600,"url":"33.jpeg","preview":"33-web.webp"},{"w":750,"h":1446,"url":"34.png","preview":"34-web.webp"},{"w":1440,"h":2560,"url":"35.png","preview":"35-web.webp"},{"w":800,"h":800,"url":"36.png","preview":"36-web.webp"},{"w":2000,"h":1125,"url":"37.png","preview":"37-web.webp"},{"w":1417,"h":1984,"url":"38.png","preview":"38-web.webp"},{"w":1920,"h":1080,"url":"39.png","preview":"39-web.webp"},{"w":1125,"h":633,"url":"40.png","preview":"40.png"},{"w":800,"h":800,"url":"41.png","preview":"41-web.webp"},{"w":800,"h":800,"url":"42.png","preview":"42-web.webp"},{"w":2237,"h":1334,"url":"43.png","preview":"43-web.webp"},{"w":740,"h":987,"url":"44.png","preview":"44-web.webp"},{"w":1200,"h":1600,"url":"45.webp","preview":"45.webp"},{"w":658,"h":1170,"url":"46.webp","preview":"46.webp"},{"w":750,"h":3338,"url":"47.png","preview":"47-web.webp"},{"w":750,"h":1430,"url":"48.png","preview":"48-web.webp"},{"w":4252,"h":6236,"url":"49.png","preview":"49-web.webp"},{"w":4252,"h":6236,"url":"50.png","preview":"50-web.webp"},{"w":750,"h":6703,"url":"51.png","preview":"51-web.webp"},{"w":1500,"h":21047,"url":"52.jpeg","preview":"52-web.webp"},{"w":750,"h":29290,"url":"53.jpeg","preview":"53-web.webp"},{"w":1007,"h":21090,"url":"54.png","preview":"54-web.webp"},{"w":2528,"h":5946,"url":"55.jpeg","preview":"55-web.webp"},{"w":1700,"h":2550,"url":"56.jpeg","preview":"56-web.webp"},{"w":340,"h":638,"url":"57.png","preview":"57.png"},{"w":936,"h":1664,"url":"58.webp","preview":"58.webp"},{"w":1200,"h":2132,"url":"59.jpeg","preview":"59-web.webp"},{"w":658,"h":1169,"url":"60.webp","preview":"60.webp"},{"w":1280,"h":1890,"url":"61.jpeg","preview":"61.jpeg"},{"w":800,"h":800,"url":"62.jpeg","preview":"62.jpeg"},{"w":1200,"h":2132,"url":"63.jpeg","preview":"63-web.webp"},{"w":800,"h":800,"url":"64.jpeg","preview":"64.jpeg"}]
 const src=k=>catalog[k]?.url||(typeof k==='string'&&/^\/media\/[a-f0-9-]+$/.test(k)?k:'')
 function photo(k){const m=catalog[k];return '<img loading="lazy" decoding="async" src="'+(m?.preview||src(k))+'" '+(m?'width="'+m.w+'" height="'+m.h+'"':'')+' data-photo="'+esc(k)+'" alt="'+esc(data.names[k]||'作品图片')+'">'}
 function neighbor(n,offset){let list=groups.flat().filter(i=>data.photos[i].length||editing);return list[(list.indexOf(n)+offset+list.length)%list.length]??n}
 
 function say(msg){$('#notice').textContent=msg;clearTimeout(say.timer);say.timer=setTimeout(()=>$('#notice').textContent='',2600)}
-const initialGroups=groups.map(g=>g.slice());let admin=false,chain=Promise.resolve(),savingTimer
+const initialGroups=structuredClone(groups);let admin=false,chain=Promise.resolve(),savingTimer
 function boot(){draw();document.body.classList.add('ready')}
 function mark(){undo.push(structuredClone(data));if(undo.length>24)undo.shift()}
 function change(fn){mark();fn();save();draw(true)}
@@ -43,7 +43,6 @@ all('nav a,h1,.lead b,.lead p,.lead a,#about small,#about p,#about a,#works>.bet
 const translations=['E-COMMERCE PRODUCT PAGES & INFORMATION DESIGN','BRAND CAMPAIGNS & ENVIRONMENTAL GRAPHICS','BEAUTY & PRODUCT COMMUNICATIONS','PACKAGING & EVENT COLLATERAL']
 all('.entry').forEach((entry,i)=>{
  const en=entry.querySelector('small')
- entry.querySelector('p').remove()
  en.dataset.t='english'+i
  entry.querySelector('h3').after(en)
 })
@@ -88,83 +87,26 @@ all('.window').forEach(v=>{
  }
  v.onscroll=update;img.onload=update;update()
 })
-all('.unit img,.window img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','放大查看 '+im.alt);im.onclick=()=>openView(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();im.click()}};im.addEventListener('load',progress)})
+all('.unit img,.window img').forEach(im=>{im.onclick=()=>openView(src(im.dataset.photo));im.addEventListener('load',progress)})
 $('#where').textContent=detail?data.names[n]:home?'首页':cats[c][0]
 $('#target').innerHTML=home?['首屏下方','关于我下方','目录下方','能力下方'].map((v,i)=>'<option value="'+['home','about','works','skills'][i]+'">'+v+'</option>').join(''):'<option value="'+(detail?'p-'+n:pg)+'">当前页</option>'
 if(keep)scrollTo({top:y,behavior:'instant'});else if(home&&location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));else scrollTo({top:0,behavior:'instant'})
 progress()
 }
 const viewer=$('#viewer'),zone=$('#zone'),full=$('#full')
-
-const ratio=$('#ratio'),retry=$('#retryFull')
-function displayScale(){
- const job=viewer.job
- if(!job)return
- const m=job.media
- ratio.textContent=job.failed?'原图加载失败':job.ready?m.w+' × '+m.h+'　'+Math.round(full.clientWidth/m.w*100)+'%':'原图加载中　'+Math.min(99,Math.floor(job.loaded*100/m.bytes))+'%'
+function size(mode){let w=full.naturalWidth,h=full.naturalHeight;if(!w)return;let old=full.getBoundingClientRect(),r=zone.getBoundingClientRect(),rx=(r.left+r.width/2-old.left)/old.width,ry=(r.top+r.height/2-old.top)/old.height
+let width=mode==='fit'?Math.min(zone.clientWidth,zone.clientHeight*w/h,w):mode==='width'?Math.min(zone.clientWidth,w):mode==='actual'?w:Math.max(80,Math.min(w*3,old.width*Number(mode)))
+full.style.width=width+'px';zone.scrollLeft=rx*full.clientWidth-zone.clientWidth/2;zone.scrollTop=ry*full.clientHeight-zone.clientHeight/2;$('#ratio').textContent=w+' × '+h+'　'+Math.round(width/w*100)+'%'}
+function openView(url){viewer.showModal();$('#ratio').textContent='正在加载原图…';full.onerror=()=>{if(full.hasAttribute('src'))$('#ratio').textContent='加载失败，请关闭后重试'};full.onload=()=>{size(full.naturalHeight/full.naturalWidth>2.5?'width':'fit');zone.scrollTo(0,0)};if(url!=='32.jpeg'){full.src=url;return}
+ const token=Symbol();viewer.job=token
+ Promise.all(['32-0.bin','32-1.bin'].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error();return r.arrayBuffer()})).then(chunks=>{
+ if(viewer.open&&viewer.job===token){viewer.temp=URL.createObjectURL(new Blob(chunks,{type:'image/jpeg'}));full.src=viewer.temp}
+ }).catch(()=>{if(viewer.job===token)$('#ratio').textContent='加载失败，请关闭后重试'})
 }
-function size(mode){
- const job=viewer.job
- if(!job)return
- const {w,h}=job.media,prev=full.getBoundingClientRect(),r=zone.getBoundingClientRect()
- const rx=prev.width?(r.left+r.width/2-prev.left)/prev.width:0.5,ry=prev.height?(r.top+r.height/2-prev.top)/prev.height:0
- const width=mode==='fit'?Math.min(zone.clientWidth,zone.clientHeight*w/h,w):mode==='width'?Math.min(zone.clientWidth,w):mode==='actual'?w:Math.max(80,Math.min(w*3,prev.width*Number(mode)))
- full.style.width=width+'px'
- zone.scrollLeft=rx*full.clientWidth-zone.clientWidth/2
- zone.scrollTop=ry*full.clientHeight-zone.clientHeight/2
- displayScale()
-}
-async function fetchPart(url,job){
- const r=await fetch(url,{signal:job.controller.signal,cache:job.retried?'reload':'default'})
- if(!r.ok)throw Error('image unavailable')
- if(!r.body?.getReader)return r.blob()
- const reader=r.body.getReader(),parts=[]
- while(true){
-  const v=await reader.read()
-  if(v.done)break
-  parts.push(v.value);job.loaded+=v.value.byteLength
-  if(job===viewer.job)displayScale()
- }
- return new Blob(parts,{type:r.headers.get('content-type')||'application/octet-stream'})
-}
-async function showOriginal(job){
- const m=job.media
- retry.hidden=true;job.failed=false;job.loaded=0;displayScale()
- if(m.preview===m.url&&full.complete&&full.naturalWidth){job.ready=true;displayScale();return}
- try{
-  const parts=m.url==='32.jpeg'?['32-0.bin','32-1.bin']:[m.url]
-  const chunks=await Promise.all(parts.map(p=>fetchPart(p,job)))
-  if(job!==viewer.job||!viewer.open)return
-  const blob=chunks.length===1?chunks[0]:new Blob(chunks,{type:'image/jpeg'})
-  if(blob.size!==m.bytes)throw Error('incomplete image')
-  job.objectURL=URL.createObjectURL(blob)
-  const preload=new Image()
-  await new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject;preload.src=job.objectURL})
-  if(job!==viewer.job||!viewer.open)return
-  full.src=job.objectURL;job.ready=true;displayScale()
- }catch{
-  if(job!==viewer.job||!viewer.open)return
-  job.controller.abort()
-  if(job.objectURL)URL.revokeObjectURL(job.objectURL)
-  job.failed=true;retry.hidden=false;displayScale()
- }
-}
-function openView(im){
- const media=catalog[im.dataset.photo]
- if(!media)return
- const job={media,controller:new AbortController(),loaded:0}
- viewer.job=job
- full.alt=im.alt;full.src=media.preview
- full.style.aspectRatio=media.w+' / '+media.h
- viewer.showModal()
- displayScale();size(media.h/media.w>2.5?'width':'fit');zone.scrollTo(0,0)
- showOriginal(job)
-}
-retry.onclick=()=>{let job=viewer.job;if(!job?.failed)return;job.retried=true;job.controller=new AbortController();showOriginal(job)}
 all('[data-scale]').forEach(b=>b.onclick=()=>size(b.dataset.scale))
 zone.onpointerdown=e=>{if(e.pointerType!=='mouse')return;e.preventDefault();zone.setPointerCapture(e.pointerId);let x=zone.scrollLeft,y=zone.scrollTop;zone.onpointermove=v=>{zone.scrollLeft=x+e.clientX-v.clientX;zone.scrollTop=y+e.clientY-v.clientY}}
 zone.onlostpointercapture=()=>zone.onpointermove=null
-viewer.onclose=()=>{const job=viewer.job;viewer.job=null;job?.controller.abort();full.removeAttribute('src');if(job?.objectURL)URL.revokeObjectURL(job.objectURL);retry.hidden=true}
+viewer.onclose=()=>{viewer.job=null;full.removeAttribute('src');if(viewer.temp)URL.revokeObjectURL(viewer.temp);viewer.temp=null}
 onhashchange=()=>{if(viewer.open)viewer.close();if(document.body.classList.contains('ready'))draw()}
 boot()
 
