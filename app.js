@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),img=n=>'<img src="../dingyi-portfolio/assets/'+n+'.jpg" alt="">'
+const $=s=>document.querySelector(s)
 let cats=[['电商详情与信息设计','E-COMMERCE','按“看一眼—看懂—下单”的决策链重排信息：主图抓注意，卖点拆层级，成分与规格承接疑虑。让长页既能快速扫读，也能逐屏深读。',[2,12]],['品牌活动与场景视觉','CAMPAIGN','以一张主视觉定调整场活动，再延展到倒计时、观赛指南与现场装置。统一记忆点的同时，让每个触点都服务于到场的那一刻。',[4]],['美妆与商品传播','BEAUTY','用光泽、色温与质地特写建立第一印象，再以具象场景承接功效说明。让不同肤感与香型在同类货架上一眼可分。',[6,7,13]],['包装与会务延展','PACKAGING','把屏幕上的品牌视觉转译到盒型结构与印刷物料上，兼顾刀版、材质与工艺。让线上建立的认知，在手里和现场依然成立。',[8]]]
 let names=["颐莲 · 新春礼盒","渐变礼盒包装","颐莲 · 新春礼遇","淘菜菜 · 新年开市","春日活动装置","护肤系列长页","美式咖啡 · 产品海报","美式咖啡 · 滤杯设计","淘菜菜 · 66大促","淘菜菜 · 活动预热","沉香 · 产品视觉","生鲜 · 鲜活到家","世界杯 · 主场开团","运动大会 · ONE","产品详情 · 功能解析","活动邀请函","济南电竞运动会","福特纵横 · 运营方案","春节不打烊","世界杯 · 观赛指南","世界杯 · 氛围海报","俏小宠 · 猫粮主图","京东建材 · 超级品类日","京东 · 双十一","俏小宠 · 包装展开图 A","俏小宠 · 包装展开图 B","夏日信息流海报","电竞运动会 · 倒计时一天","电竞运动会 · 倒计时两天","全润胖丁 · 精华","双十一 · 护肤好物","古茗 · 动态海报","吃货节 · 系列海报","六月盛夏 · 一起去野","大雪 · 节气海报","夏日活动 · 短视频封面","瑷尔博士 · 摇醒精华","无畏 · 国风主视觉","夏日活动 · 水牌","淘菜菜 · 兔年插画","大众点评 · 商场头图","颐莲 · 安肌修护精华","瑷尔博士 · 玻色因面霜","城市防疫 · 信息设计","夏日福利 · 护肤组合","箭牌 · 家居海报","美团 × 麦当劳","肉铺 · 商品长页","芒果 · 水果海报","大融城 · 花车装置 A","大融城 · 花车装置 B","电商详情 · 01","电商详情 · 02","颐莲 · 分体面膜详情","电商详情 · 04","商品信息 · 对比图解","贝润 · 海魂香","春日活动 · 转角镜","零食 · 场景海报","颐莲 · 保湿系列","颐莲 · 分体面膜","颐莲 · 和你在一起","颐莲 · 喷雾","颐莲 · 嘭嘭霜","颐莲 · 小黑瓶"],photos=names.map((_,i)=>[i]),groups=[[21,51,23,52,45,53,46,54,48,55,58,47,11,14,43,22,5],[16,17,33,39,27,28,3,18,19,20,8,9,12,13,26,31,32,34,35,37,40],[63,2,41,42,6,7,36,44,59,60,61,62,64,56,29,30,10],[0,1,24,25,4,38,49,50,57,15]]
 $('#rows').innerHTML=cats.map(([name,en,p,ids],i)=>'<a class="entry" href="#c'+i+'"><span class="index">0'+(i+1)+'</span><div><small>'+en+'　/　02 件</small><h3>'+name+'</h3><p>'+p+'</p></div><div class="plates">'+''+'</div><span class="arrow">↗</span></a>').join('')
@@ -23,20 +23,28 @@ let data={photos,names,extra:{},text:{},assets:{},wall:[16,41,33,42,17,0,39,21,1
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const current=()=>/^#(p[0-9]+|c[0-3])$/.test(location.hash)&&(!location.hash.startsWith('#p')||data.photos[+location.hash.slice(2)])?location.hash.slice(1):'home'
 const action=(cmd,label)=>'<button data-cmd="'+cmd+'">'+label+'</button>'
-const catalog=[{"w":6000,"h":4000,"url":"0.jpeg","preview":"0-web.webp"},{"w":513,"h":431,"url":"1.jpeg","preview":"1.jpeg"},{"w":1200,"h":1600,"url":"2.png","preview":"2-web.webp"},{"w":750,"h":1342,"url":"3.png","preview":"3-web.webp"},{"w":6596,"h":7707,"url":"4.png","preview":"4-web.webp"},{"w":1280,"h":2047,"url":"5.jpeg","preview":"5.jpeg"},{"w":1000,"h":1326,"url":"6.jpeg","preview":"6.jpeg"},{"w":1000,"h":1326,"url":"7.jpeg","preview":"7-web.webp"},{"w":750,"h":1668,"url":"8.jpeg","preview":"8-web.webp"},{"w":1200,"h":2320,"url":"9.jpeg","preview":"9-web.webp"},{"w":1562,"h":1334,"url":"10.png","preview":"10-web.webp"},{"w":1200,"h":1920,"url":"11.jpeg","preview":"11-web.webp"},{"w":2737,"h":4096,"url":"12.jpeg","preview":"12-web.webp"},{"w":8192,"h":3781,"url":"13.png","preview":"13-web.webp"},{"w":1010,"h":16958,"url":"14.png","preview":"14-web.webp"},{"w":720,"h":3368,"url":"15.png","preview":"15-web.webp"},{"w":1920,"h":1195,"url":"16.png","preview":"16-web.webp"},{"w":3556,"h":2000,"url":"17.png","preview":"17-web.webp"},{"w":1200,"h":2000,"url":"18.png","preview":"18-web.webp"},{"w":740,"h":1505,"url":"19.jpeg","preview":"19-web.webp"},{"w":750,"h":1631,"url":"20.png","preview":"20-web.webp"},{"w":1254,"h":1254,"url":"21.png","preview":"21-web.webp"},{"w":1500,"h":14469,"url":"22.jpeg","preview":"22-web.webp"},{"w":658,"h":1119,"url":"23.webp","preview":"23.webp"},{"w":7088,"h":4726,"url":"24.png","preview":"24-web.webp"},{"w":7088,"h":4726,"url":"25.png","preview":"25-web.webp"},{"w":370,"h":500,"url":"26.png","preview":"26.png"},{"w":1440,"h":2560,"url":"27.png","preview":"27-web.webp"},{"w":1440,"h":2560,"url":"28.png","preview":"28-web.webp"},{"w":1200,"h":1754,"url":"29.jpeg","preview":"29.jpeg"},{"w":744,"h":1000,"url":"30.png","preview":"30-web.webp"},{"w":1125,"h":2322,"url":"31.gif","preview":"31.gif"},{"w":7640,"h":4456,"url":"32.jpeg","preview":"32-web.webp"},{"w":5000,"h":2600,"url":"33.jpeg","preview":"33-web.webp"},{"w":750,"h":1446,"url":"34.png","preview":"34-web.webp"},{"w":1440,"h":2560,"url":"35.png","preview":"35-web.webp"},{"w":800,"h":800,"url":"36.png","preview":"36-web.webp"},{"w":2000,"h":1125,"url":"37.png","preview":"37-web.webp"},{"w":1417,"h":1984,"url":"38.png","preview":"38-web.webp"},{"w":1920,"h":1080,"url":"39.png","preview":"39-web.webp"},{"w":1125,"h":633,"url":"40.png","preview":"40.png"},{"w":800,"h":800,"url":"41.png","preview":"41-web.webp"},{"w":800,"h":800,"url":"42.png","preview":"42-web.webp"},{"w":2237,"h":1334,"url":"43.png","preview":"43-web.webp"},{"w":740,"h":987,"url":"44.png","preview":"44-web.webp"},{"w":1200,"h":1600,"url":"45.webp","preview":"45.webp"},{"w":658,"h":1170,"url":"46.webp","preview":"46.webp"},{"w":750,"h":3338,"url":"47.png","preview":"47-web.webp"},{"w":750,"h":1430,"url":"48.png","preview":"48-web.webp"},{"w":4252,"h":6236,"url":"49.png","preview":"49-web.webp"},{"w":4252,"h":6236,"url":"50.png","preview":"50-web.webp"},{"w":750,"h":6703,"url":"51.png","preview":"51-web.webp"},{"w":1500,"h":21047,"url":"52.jpeg","preview":"52-web.webp"},{"w":750,"h":29290,"url":"53.jpeg","preview":"53-web.webp"},{"w":1007,"h":21090,"url":"54.png","preview":"54-web.webp"},{"w":2528,"h":5946,"url":"55.jpeg","preview":"55-web.webp"},{"w":1700,"h":2550,"url":"56.jpeg","preview":"56-web.webp"},{"w":340,"h":638,"url":"57.png","preview":"57.png"},{"w":936,"h":1664,"url":"58.webp","preview":"58.webp"},{"w":1200,"h":2132,"url":"59.jpeg","preview":"59-web.webp"},{"w":658,"h":1169,"url":"60.webp","preview":"60.webp"},{"w":1280,"h":1890,"url":"61.jpeg","preview":"61.jpeg"},{"w":800,"h":800,"url":"62.jpeg","preview":"62.jpeg"},{"w":1200,"h":2132,"url":"63.jpeg","preview":"63-web.webp"},{"w":800,"h":800,"url":"64.jpeg","preview":"64.jpeg"}]
+const catalog=[{"w":6000,"h":4000,"preview":"dy0p.webp","url":"dy0.webp","thumb":"dy0s.webp"},{"w":513,"h":431,"preview":"dy1p.webp","url":"dy1.webp"},{"w":1200,"h":1600,"preview":"dy2p.webp","url":"dy2.webp"},{"w":750,"h":1342,"preview":"dy3p.webp","url":"dy3.webp"},{"w":6596,"h":7707,"preview":"dy4p.webp","url":"dy4.webp"},{"w":1280,"h":2047,"preview":"dy5p.webp","url":"dy5.webp"},{"w":1000,"h":1326,"preview":"dy6p.webp","url":"dy6.webp"},{"w":1000,"h":1326,"preview":"dy7p.webp","url":"dy7.webp"},{"w":750,"h":1668,"preview":"dy8p.webp","url":"dy8.webp"},{"w":1200,"h":2320,"preview":"dy9p.webp","url":"dy9.webp"},{"w":1562,"h":1334,"preview":"dy10p.webp","url":"dy10.webp"},{"w":1200,"h":1920,"preview":"dy11p.webp","url":"dy11.webp"},{"w":2737,"h":4096,"preview":"dy12p.webp","url":"dy12.webp"},{"w":8192,"h":3781,"preview":"dy13p.webp","url":"dy13.webp","thumb":"dy13s.webp"},{"w":1010,"h":16958,"preview":"dy14p.webp","url":"dy14t0.webp","parts":[{"name":"dy14t0.webp","height":5652},{"name":"dy14t1.webp","height":5653},{"name":"dy14t2.webp","height":5653}]},{"w":720,"h":3368,"preview":"dy15p.webp","url":"dy15.webp"},{"w":1920,"h":1195,"preview":"dy16p.webp","url":"dy16.webp","thumb":"dy16s.webp"},{"w":3556,"h":2000,"preview":"dy17p.webp","url":"dy17.webp","thumb":"dy17s.webp"},{"w":1200,"h":2000,"preview":"dy18p.webp","url":"dy18.webp"},{"w":740,"h":1505,"preview":"dy19p.webp","url":"dy19.webp"},{"w":750,"h":1631,"preview":"dy20p.webp","url":"dy20.webp"},{"w":1254,"h":1254,"preview":"dy21p.webp","url":"dy21.webp","thumb":"dy21s.webp"},{"w":1500,"h":14469,"preview":"dy22p.webp","url":"dy22.webp"},{"w":658,"h":1119,"preview":"dy23.webp","url":"dy23.webp","thumb":"dy23s.webp"},{"w":7088,"h":4726,"preview":"dy24p.webp","url":"dy24.webp"},{"w":7088,"h":4726,"preview":"dy25p.webp","url":"dy25.webp"},{"w":370,"h":500,"preview":"dy26p.webp","url":"dy26.webp"},{"w":1440,"h":2560,"preview":"dy27p.webp","url":"dy27.webp"},{"w":1440,"h":2560,"preview":"dy28p.webp","url":"dy28.webp"},{"w":1200,"h":1754,"preview":"dy29p.webp","url":"dy29.webp"},{"w":744,"h":1000,"preview":"dy30p.webp","url":"dy30.webp"},{"w":1125,"h":2322,"preview":"dy31p.webp","url":"dy31.webp","motion":"31-web.webp"},{"w":7640,"h":4456,"preview":"dy32p.webp","url":"dy32.webp","thumb":"dy32s.webp"},{"w":5000,"h":2600,"preview":"dy33p.webp","url":"dy33.webp","thumb":"dy33s.webp"},{"w":750,"h":1446,"preview":"dy34p.webp","url":"dy34.webp"},{"w":1440,"h":2560,"preview":"dy35p.webp","url":"dy35.webp"},{"w":800,"h":800,"preview":"dy36p.webp","url":"dy36.webp","thumb":"dy36s.webp"},{"w":2000,"h":1125,"preview":"dy37p.webp","url":"dy37.webp"},{"w":1417,"h":1984,"preview":"dy38p.webp","url":"dy38.webp"},{"w":1920,"h":1080,"preview":"dy39p.webp","url":"dy39.webp","thumb":"dy39s.webp"},{"w":1125,"h":633,"preview":"dy40p.webp","url":"dy40.webp","thumb":"dy40s.webp"},{"w":800,"h":800,"preview":"dy41p.webp","url":"dy41.webp","thumb":"dy41s.webp"},{"w":800,"h":800,"preview":"dy42p.webp","url":"dy42.webp","thumb":"dy42s.webp"},{"w":2237,"h":1334,"preview":"dy43p.webp","url":"dy43.webp"},{"w":740,"h":987,"preview":"dy44p.webp","url":"dy44.webp"},{"w":1200,"h":1600,"preview":"dy45p.webp","url":"dy45.webp"},{"w":658,"h":1170,"preview":"dy46.webp","url":"dy46.webp","thumb":"dy46s.webp"},{"w":750,"h":3338,"preview":"dy47p.webp","url":"dy47.webp"},{"w":750,"h":1430,"preview":"dy48p.webp","url":"dy48.webp"},{"w":4252,"h":6236,"preview":"dy49p.webp","url":"dy49.webp"},{"w":4252,"h":6236,"preview":"dy50p.webp","url":"dy50.webp"},{"w":750,"h":6703,"preview":"dy51p.webp","url":"dy51.webp"},{"w":1500,"h":21047,"preview":"dy52p.webp","url":"dy52t0.webp","parts":[{"name":"dy52t0.webp","height":7015},{"name":"dy52t1.webp","height":7016},{"name":"dy52t2.webp","height":7016}]},{"w":750,"h":29290,"preview":"dy53p.webp","url":"dy53t0.webp","parts":[{"name":"dy53t0.webp","height":7322},{"name":"dy53t1.webp","height":7323},{"name":"dy53t2.webp","height":7322},{"name":"dy53t3.webp","height":7323}]},{"w":1007,"h":21090,"preview":"dy54p.webp","url":"dy54t0.webp","parts":[{"name":"dy54t0.webp","height":7030},{"name":"dy54t1.webp","height":7030},{"name":"dy54t2.webp","height":7030}]},{"w":2528,"h":5946,"preview":"dy55p.webp","url":"dy55.webp"},{"w":1700,"h":2550,"preview":"dy56p.webp","url":"dy56.webp"},{"w":340,"h":638,"preview":"dy57p.webp","url":"dy57.webp"},{"w":936,"h":1664,"preview":"dy58p.webp","url":"dy58.webp"},{"w":1200,"h":2132,"preview":"dy59p.webp","url":"dy59.webp","thumb":"dy59s.webp"},{"w":658,"h":1169,"preview":"dy60.webp","url":"dy60.webp","thumb":"dy60s.webp"},{"w":1280,"h":1890,"preview":"dy61p.webp","url":"dy61.webp"},{"w":800,"h":800,"preview":"dy62p.webp","url":"dy62.webp"},{"w":1200,"h":2132,"preview":"dy63p.webp","url":"dy63.webp","thumb":"dy63s.webp"},{"w":800,"h":800,"preview":"dy64p.webp","url":"dy64.webp"}]
 const src=k=>catalog[k]?.url||(typeof k==='string'&&/^\/media\/[a-f0-9-]+$/.test(k)?k:'')
-function photo(k){const m=catalog[k];return '<img loading="lazy" decoding="async" src="'+(m?.preview||src(k))+'" '+(m?'width="'+m.w+'" height="'+m.h+'"':'')+' data-photo="'+esc(k)+'" alt="'+esc(data.names[k]||'作品图片')+'">'}
+function photo(k,context){
+ const m=catalog[k]
+ if(!m)return ''
+ const alt=esc(data.names[k]||'作品图片')
+ const image=(file,h,style='')=>'<img loading="lazy" decoding="async" src="'+esc(file)+'" width="'+m.w+'" height="'+h+'" data-photo="'+esc(k)+'" alt="'+alt+'" '+style+'>'
+ if(context==='detail'&&m.parts)return '<div class="long-parts">'+m.parts.map(p=>image(p.name,p.height,'style="display:block;width:100%;height:auto;margin:0;border-radius:0"')).join('')+'</div>'
+ const file=context==='home'?(m.thumb||m.preview):m.motion&&!reduced.matches?m.motion:m.preview
+ return image(file,m.h)
+}
 function neighbor(n,offset){let list=groups.flat().filter(i=>data.photos[i].length||editing);return list[(list.indexOf(n)+offset+list.length)%list.length]??n}
 
 function say(msg){$('#notice').textContent=msg;clearTimeout(say.timer);say.timer=setTimeout(()=>$('#notice').textContent='',2600)}
-const initialGroups=structuredClone(groups);let admin=false,chain=Promise.resolve(),savingTimer
+const initialGroups=groups.map(g=>g.slice());let admin=false,chain=Promise.resolve(),savingTimer
 function boot(){draw();document.body.classList.add('ready')}
 function mark(){undo.push(structuredClone(data));if(undo.length>24)undo.shift()}
 function change(fn){mark();fn();save();draw(true)}
 function tools(path,i){return '<div class="tools">'+action('swap:'+path+':'+i,'替换图片')+action('remove:'+path+':'+i,'删除')+action('up:'+path+':'+i,'前移')+action('down:'+path+':'+i,'后移')+'</div>'}
 function group(path){let [kind,n]=path.split('-');if(kind==='p')return data.photos[n];if(kind==='s')return data.plates[n];if(kind==='wall')return data.wall;return data.extra[path]??=[]}
-function blocks(path){let arr=group(path);return '<div class="custom">'+arr.map((k,i)=>'<div class="unit">'+(editing?'<div class="insert">'+action('add:'+path+':'+i,'＋ 在此插图')+action('write:'+path+':'+i,'＋ 文字')+'</div>':'')+(typeof k==='object'?'<p data-t="'+k.key+'">'+esc(data.text[k.key]??'双击输入文字')+'</p>':photo(k))+(editing?(typeof k==='object'?'<div class="tools">'+action('remove:'+path+':'+i,'删除文字')+action('up:'+path+':'+i,'前移')+action('down:'+path+':'+i,'后移')+'</div>':tools(path,i)):'')+'</div>').join('')+(editing?'<div class="insert">'+action('add:'+path,'＋ 添加图片')+action('write:'+path,'＋ 添加文字')+'</div>':'')+'</div>'}
-function wall(){let items=data.wall.filter(n=>data.photos[n].some(k=>typeof k!=='object'));const mid=Math.ceil(items.length/2);$('.wall').innerHTML=[items.slice(0,mid),items.slice(mid)].filter(a=>a.length).map(a=>'<div class="strip">'+(editing?a:a.concat(a)).map(n=>'<a class="tile" href="#p'+n+'">'+photo(data.photos[n].find(k=>typeof k!=='object'))+'<span>'+esc(data.names[n])+' ↗</span></a>').join('')+'</div>').join('')}
+function blocks(path){let arr=group(path);return '<div class="custom">'+arr.map((k,i)=>'<div class="unit">'+(editing?'<div class="insert">'+action('add:'+path+':'+i,'＋ 在此插图')+action('write:'+path+':'+i,'＋ 文字')+'</div>':'')+(typeof k==='object'?'<p data-t="'+k.key+'">'+esc(data.text[k.key]??'双击输入文字')+'</p>':photo(k,'detail'))+(editing?(typeof k==='object'?'<div class="tools">'+action('remove:'+path+':'+i,'删除文字')+action('up:'+path+':'+i,'前移')+action('down:'+path+':'+i,'后移')+'</div>':tools(path,i)):'')+'</div>').join('')+(editing?'<div class="insert">'+action('add:'+path,'＋ 添加图片')+action('write:'+path,'＋ 添加文字')+'</div>':'')+'</div>'}
+function wall(){let items=data.wall.filter(n=>data.photos[n].some(k=>typeof k!=='object'));const mid=Math.ceil(items.length/2);$('.wall').innerHTML=[items.slice(0,mid),items.slice(mid)].filter(a=>a.length).map(a=>'<div class="strip">'+(editing?a:a.concat(a)).map(n=>'<a class="tile" href="#p'+n+'">'+photo(data.photos[n].find(k=>typeof k!=='object'),'home')+'<span>'+esc(data.names[n])+' ↗</span></a>').join('')+'</div>').join('')}
 function editable(el,key){if(!el)return;el.dataset.t=key;if(baseText[key]===undefined)baseText[key]=el.innerText;el.innerText=data.text[key]??baseText[key]}
 all('nav a,h1,.lead b,.lead p,.lead a,#about small,#about p,#about a,#works>.between small,#works>h2,.entry h3,.entry p,.entry small,#skills>small,#skills h2,.skill b,.skill p,footer>small,footer h2,footer .between small').forEach((el,i)=>{el.dataset.t='static'+i;baseText['static'+i]=el.innerHTML})
 // Keep the original editing IDs stable when removing the old descriptions.
@@ -57,7 +65,7 @@ all('.entry small').forEach((el,i)=>el.textContent=data.text['english'+i]??trans
 $('.face').src=src(data.face)||originalFace
 all('.added').forEach(e=>e.remove())
 wall()
-all('.plates').forEach((el,i)=>{el.innerHTML=data.plates[i].map((k,j)=>'<div>'+photo(k)+(editing?'<div class="tools">'+action('swap:s-'+i+':'+j,'替换')+action('remove:s-'+i+':'+j,'删除')+'</div>':'')+'</div>').join('')+(editing?action('add:s-'+i,'＋ 图片'):'')})
+all('.plates').forEach((el,i)=>{el.innerHTML=data.plates[i].map((k,j)=>'<div>'+photo(k,'home')+(editing?'<div class="tools">'+action('swap:s-'+i+':'+j,'替换')+action('remove:s-'+i+':'+j,'删除')+'</div>':'')+'</div>').join('')+(editing?action('add:s-'+i,'＋ 图片'):'')})
 if(home){for(let key of ['home','about','works','skills'])$('#'+key).insertAdjacentHTML('afterend','<div class="added">'+blocks(key)+'</div>')
 if(editing){$('#home').insertAdjacentHTML('beforeend','<div class="added avatarTools">'+action('face','替换头像')+action('reset','恢复头像')+'</div>');$('.wall').insertAdjacentHTML('beforebegin','<div class="added insert">作品墙 · 点击封面进入作品编辑　'+action('manage','管理作品墙')+'</div>')}}
 else{
@@ -87,26 +95,53 @@ all('.window').forEach(v=>{
  }
  v.onscroll=update;img.onload=update;update()
 })
-all('.unit img,.window img').forEach(im=>{im.onclick=()=>openView(src(im.dataset.photo));im.addEventListener('load',progress)})
+all('.unit img,.window img').forEach(im=>{im.onclick=()=>openView(im);im.addEventListener('load',progress)})
 $('#where').textContent=detail?data.names[n]:home?'首页':cats[c][0]
 $('#target').innerHTML=home?['首屏下方','关于我下方','目录下方','能力下方'].map((v,i)=>'<option value="'+['home','about','works','skills'][i]+'">'+v+'</option>').join(''):'<option value="'+(detail?'p-'+n:pg)+'">当前页</option>'
 if(keep)scrollTo({top:y,behavior:'instant'});else if(home&&location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));else scrollTo({top:0,behavior:'instant'})
 progress()
 }
-const viewer=$('#viewer'),zone=$('#zone'),full=$('#full')
-function size(mode){let w=full.naturalWidth,h=full.naturalHeight;if(!w)return;let old=full.getBoundingClientRect(),r=zone.getBoundingClientRect(),rx=(r.left+r.width/2-old.left)/old.width,ry=(r.top+r.height/2-old.top)/old.height
-let width=mode==='fit'?Math.min(zone.clientWidth,zone.clientHeight*w/h,w):mode==='width'?Math.min(zone.clientWidth,w):mode==='actual'?w:Math.max(80,Math.min(w*3,old.width*Number(mode)))
-full.style.width=width+'px';zone.scrollLeft=rx*full.clientWidth-zone.clientWidth/2;zone.scrollTop=ry*full.clientHeight-zone.clientHeight/2;$('#ratio').textContent=w+' × '+h+'　'+Math.round(width/w*100)+'%'}
-function openView(url){viewer.showModal();$('#ratio').textContent='正在加载原图…';full.onerror=()=>{if(full.hasAttribute('src'))$('#ratio').textContent='加载失败，请关闭后重试'};full.onload=()=>{size(full.naturalHeight/full.naturalWidth>2.5?'width':'fit');zone.scrollTo(0,0)};if(url!=='32.jpeg'){full.src=url;return}
- const token=Symbol();viewer.job=token
- Promise.all(['32-0.bin','32-1.bin'].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error();return r.arrayBuffer()})).then(chunks=>{
- if(viewer.open&&viewer.job===token){viewer.temp=URL.createObjectURL(new Blob(chunks,{type:'image/jpeg'}));full.src=viewer.temp}
- }).catch(()=>{if(viewer.job===token)$('#ratio').textContent='加载失败，请关闭后重试'})
+const viewer=$('#viewer'),zone=$('#zone'),full=document.createElement('div')
+full.id='full'
+zone.replaceChildren(full)
+const viewerInfo=$('#ratio')
+viewerInfo.style.color='white'
+function size(mode){
+ const m=viewer.media
+ if(!m)return
+ const {w,h}=m,prev=full.getBoundingClientRect(),r=zone.getBoundingClientRect()
+ const rx=prev.width?(r.left+r.width/2-prev.left)/prev.width:0.5
+ const ry=prev.height?(r.top+r.height/2-prev.top)/prev.height:0
+ const width=mode==='fit'?Math.min(zone.clientWidth,zone.clientHeight*w/h,w):mode==='width'?Math.min(zone.clientWidth,w):mode==='actual'?w:Math.max(80,Math.min(w*3,prev.width*Number(mode)))
+ full.style.width=width+'px'
+ zone.scrollLeft=rx*full.clientWidth-zone.clientWidth/2
+ zone.scrollTop=ry*full.clientHeight-zone.clientHeight/2
+ viewerInfo.textContent=w+' × '+h+'　'+Math.round(width/w*100)+'%'
+}
+function openView(im){
+ const m=catalog[im.dataset.photo]
+ if(!m)return
+ viewer.media=m
+ viewer.showModal()
+ full.replaceChildren()
+ const parts=m.parts||[{name:m.url,height:m.h}]
+ for(let [i,part] of parts.entries()){
+  const pic=document.createElement('img')
+  pic.draggable=false;pic.alt=im.alt;pic.width=m.w;pic.height=part.height
+  pic.style.cssText='display:block;width:100%;height:auto;margin:0;max-width:none;border-radius:0;'
+  if(i>0)pic.loading='lazy'
+  pic.decoding='async'
+  if(!m.parts)pic.style.background='center / contain no-repeat url("'+encodeURI(m.preview)+'")'
+  pic.onload=()=>{pic.style.background='none'}
+  pic.onerror=()=>{if(pic.isConnected&&viewer.open)viewerInfo.textContent='原图加载失败，请关闭后重试'}
+  full.append(pic);pic.src=part.name
+ }
+ size(m.h/m.w>2.5?'width':'fit');zone.scrollTo(0,0)
 }
 all('[data-scale]').forEach(b=>b.onclick=()=>size(b.dataset.scale))
 zone.onpointerdown=e=>{if(e.pointerType!=='mouse')return;e.preventDefault();zone.setPointerCapture(e.pointerId);let x=zone.scrollLeft,y=zone.scrollTop;zone.onpointermove=v=>{zone.scrollLeft=x+e.clientX-v.clientX;zone.scrollTop=y+e.clientY-v.clientY}}
 zone.onlostpointercapture=()=>zone.onpointermove=null
-viewer.onclose=()=>{viewer.job=null;full.removeAttribute('src');if(viewer.temp)URL.revokeObjectURL(viewer.temp);viewer.temp=null}
+viewer.onclose=()=>{full.replaceChildren();viewer.media=null}
 onhashchange=()=>{if(viewer.open)viewer.close();if(document.body.classList.contains('ready'))draw()}
 boot()
 
